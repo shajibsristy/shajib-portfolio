@@ -17,15 +17,174 @@ const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.
 document.querySelectorAll(".reveal").forEach(e=>revealObserver.observe(e));
 
 const projects={
- cholokerp:{title:"CholokERP",description:"An enterprise ERP and HRIS platform designed around modular architecture, multi-tenancy and provider-independent persistence.",architecture:"Modular Monolith with clear business capability boundaries and shared platform services.",problem:"Enterprise HR and ERP workflows require many interconnected capabilities without turning the system into a tightly coupled codebase.",solution:"Separate business modules, platform services and persistence concerns while keeping deployment simple and allowing future independent scaling.",decisions:["Modular boundaries","Multi-tenancy","Workflow & approvals","Notification & audit","Provider-flexible persistence","Idempotent transactions"],tech:".NET, ASP.NET Core, EF Core, SQL Server, PostgreSQL, MySQL, Clean Architecture, CQRS"},
- diagnosphere:{title:"DiagnoSphere",description:"A SaaS diagnostic center platform for patient management, billing, tests, doctors, commissions, expenses and inventory.",architecture:"Multi-tenant SaaS architecture with domain-focused modules and centralized platform capabilities.",problem:"Diagnostic centers need a single operational platform connecting registration, services, billing, doctor commissions and inventory.",solution:"Model healthcare workflows as modular capabilities with tenant-aware configuration, pricing, billing and reporting.",decisions:["Patient-centric workflows","Billing engine","Doctor commission rules","Expense management","Inventory/POS integration","Tenant isolation"],tech:".NET, ASP.NET Core, EF Core, SQL Server, JavaScript, Bootstrap, Kendo UI"},
- radiology:{title:"Radiology Platform",description:"A cloud-ready radiology platform designed around DICOM study management and distributed radiologist worklists.",architecture:"Service-oriented SaaS design with study processing, assignment, commission and settlement capabilities.",problem:"Radiology operations require efficient study routing, radiologist assignment, worklist management and transparent financial settlement.",solution:"Centralize study intake and assignment while keeping radiologist, commission and settlement capabilities independently manageable.",decisions:["DICOM study flow","Rule-based assignment","Supervisor override","Radiologist worklist","Commission calculation","Settlement"],tech:".NET, ASP.NET Core, DICOM ecosystem, REST APIs and relational databases"}
-,
- eprc:{title:"EPRC Research Application Submission & Funding",description:"A government project for web-based research application submission and funding management.",architecture:"Workflow-driven web application for structured application intake, review and funding processing.",problem:"Research funding programs require a controlled digital process for receiving, evaluating and processing applications.",solution:"Digitize the application lifecycle and create a transparent workflow for submission, review and funding decisions.",decisions:["Online submission","Application workflow","Research funding","Review process"],tech:"Web application, relational database, workflow-oriented business processing"},
- etender:{title:"E-Tender",description:"Web-based tender submission and processing platform for a private organization.",architecture:"Business workflow platform focused on controlled tender submission and processing.",problem:"Manual tender processes can create delays, inconsistent tracking and limited visibility.",solution:"Provide a centralized web workflow for tender submission, processing and operational tracking.",decisions:["Tender submission","Workflow processing","Status tracking","Digital records"],tech:"Web application, relational database and business workflow"},
- career:{title:"Career Portal",description:"Recruitment portal integrated with HRIS to connect candidate intake with enterprise recruitment processes.",architecture:"Candidate-facing recruitment portal integrated with enterprise HRIS workflows.",problem:"Recruitment teams need structured candidate collection and smooth transfer of relevant information into HR processes.",solution:"Connect online career applications with HRIS-driven recruitment workflows for a more consistent hiring process.",decisions:["Online applications","Candidate workflow","HRIS integration","Recruitment processing"],tech:"Web application, HRIS integration, relational database and REST-based integration"}};
+  "cholokerp": {
+    "title": "CHOLOK ERP",
+    "type": "Independent product initiative",
+    "description": "A modular, multi-tenant enterprise platform with shared identity, authorization, BusinessUnit, workflows and reusable business services.",
+    "decisions": [
+      "Modular ERP",
+      "Multi-tenancy",
+      "Reusable platform services"
+    ],
+    "tech": ".NET, ASP.NET Core, EF Core, REST APIs, relational databases and web technologies"
+  },
+  "crm": {
+    "title": "CRM",
+    "type": "Independent product initiative",
+    "description": "Customer and lead management, sales pipeline and business workflow automation within the enterprise product ecosystem.",
+    "decisions": [
+      "Customer and lead management",
+      "Sales pipeline",
+      "Workflow automation"
+    ],
+    "tech": ".NET, ASP.NET Core, EF Core, REST APIs, relational databases and web technologies"
+  },
+  "hrpayroll": {
+    "title": "HR & Payroll",
+    "type": "Enterprise application development",
+    "description": "Employee lifecycle, attendance, leave, payroll, performance and recruitment applications, including in-house HR and payroll delivery for DBL Group.",
+    "decisions": [
+      "Employee lifecycle",
+      "Attendance and payroll",
+      "Performance and recruitment"
+    ],
+    "tech": ".NET, ASP.NET Core, EF Core, REST APIs, relational databases and web technologies"
+  },
+  "aiautomation": {
+    "title": "AI Automation",
+    "type": "Development focus",
+    "description": "AI-enabled business applications, intelligent workflow automation and decision-support capabilities supported by AI-assisted engineering.",
+    "decisions": [
+      "AI integration",
+      "Intelligent workflows",
+      "Decision support"
+    ],
+    "tech": ".NET, ASP.NET Core, EF Core, REST APIs, relational databases and web technologies"
+  },
+  "tripbond": {
+    "title": "TripBond",
+    "type": "Independent product initiative",
+    "description": "A hybrid travel marketplace and agency SaaS initiative for tour operations, booking requests, agency confirmation and online or offline payments.",
+    "decisions": [
+      "Travel marketplace",
+      "Agency operations",
+      "Booking and payments"
+    ],
+    "tech": ".NET, ASP.NET Core, EF Core, REST APIs, relational databases and web technologies"
+  },
+  "connectra": {
+    "title": "ConnecTra",
+    "type": "Independent product initiative",
+    "description": "A reusable unified communication platform initiative for messaging, calls, email, notifications and third-party channels.",
+    "decisions": [
+      "Messaging and calls",
+      "Email and notifications",
+      "Channel integration"
+    ],
+    "tech": ".NET, ASP.NET Core, EF Core, REST APIs, relational databases and web technologies"
+  },
+  "diagnosphere": {
+    "title": "DiagnoSphere",
+    "type": "Independent SaaS product development",
+    "description": "A multi-tenant diagnostic center billing platform covering patient registration, test requisitions, samples, invoices, payments, doctor commissions and reporting.",
+    "decisions": [
+      "Diagnostic billing",
+      "Patient and test workflows",
+      "Multi-tenant operations"
+    ],
+    "tech": ".NET, ASP.NET Core, EF Core, REST APIs, relational databases and web technologies"
+  },
+  "imart": {
+    "title": "CHOLOK i-Mart",
+    "type": "Independent product initiative",
+    "description": "Inventory and POS business management for sales, purchase, expenses, profit and loss, receivables, payables and warranty tracking.",
+    "decisions": [
+      "Inventory and POS",
+      "Business finances",
+      "Warranty management"
+    ],
+    "tech": ".NET, ASP.NET Core, EF Core, REST APIs, relational databases and web technologies"
+  },
+  "empress": {
+    "title": "EMPRESS – Enterprise HR & Payroll",
+    "type": "Corporate and client delivery",
+    "description": "HRIS development, analysis and implementation for clients including Meghna Group, Renata, Trust Bank, Intertek and Heidelberg Cement.",
+    "decisions": [
+      "HRIS development",
+      "Client requirements",
+      "Implementation and reporting"
+    ],
+    "tech": "C#, ASP.NET, relational databases, Crystal Reports and HRIS integration"
+  },
+  "oraclepayroll": {
+    "title": "Oracle EBS Payroll",
+    "type": "Corporate implementation",
+    "description": "Designed, configured and implemented payroll for DBL Group, DBL Pharmaceuticals Ltd. and DBL Industries PLC, including end-to-end setup for DBL Pharmaceuticals.",
+    "decisions": [
+      "Payroll configuration",
+      "Fast Formulas and reports",
+      "Testing and production support"
+    ],
+    "tech": "Oracle EBS Payroll, Fast Formula, payroll configuration and reporting"
+  },
+  "radiology": {
+    "title": "Radiology Platform",
+    "type": "Independent product initiative",
+    "description": "A radiology workflow initiative covering DICOM studies, worklists, assignment, commissions and settlement.",
+    "decisions": [
+      "DICOM study workflow",
+      "Radiologist worklists",
+      "Commission and settlement"
+    ],
+    "tech": ".NET, ASP.NET Core, EF Core, REST APIs, relational databases and web technologies"
+  },
+  "eprc": {
+    "title": "EPRC Research Application",
+    "type": "Government project",
+    "description": "A web-based research application submission and funding management solution for a government project.",
+    "decisions": [
+      "Application intake",
+      "Review workflow",
+      "Funding management"
+    ],
+    "tech": "Web application, relational databases and workflow processing"
+  },
+  "etender": {
+    "title": "E-Tender",
+    "type": "Client delivery",
+    "description": "Tender submission and processing application developed for Renata, supporting digital tender records and business workflows.",
+    "decisions": [
+      "Tender submission",
+      "Processing workflow",
+      "Digital records"
+    ],
+    "tech": "C#, ASP.NET, relational databases, Crystal Reports and HRIS integration"
+  },
+  "career": {
+    "title": "Career Portal",
+    "type": "Client delivery",
+    "description": "A recruitment portal developed for Trust Bank and integrated with central HRIS to connect candidate intake and recruitment processes.",
+    "decisions": [
+      "Candidate applications",
+      "Recruitment workflow",
+      "HRIS integration"
+    ],
+    "tech": "C#, ASP.NET, relational databases, Crystal Reports and HRIS integration"
+  },
+  "university": {
+    "title": "University Management System",
+    "type": "Academic application development",
+    "description": "Developed modules for admission, registrar functions, teacher and student dashboards, advising, course registration and results, with database design and reporting.",
+    "decisions": [
+      "Academic administration",
+      "Student and teacher dashboards",
+      "Course registration and results"
+    ],
+    "tech": "ASP.NET Web API, Entity Framework, SQL Server, HTML5, Bootstrap and SSRS"
+  }
+};
 const modal=document.getElementById("projectModal"),modalContent=document.getElementById("modalContent");
-document.querySelectorAll(".project-link").forEach(b=>b.addEventListener("click",()=>{const p=projects[b.dataset.project];modalContent.innerHTML=`<h3 class="modal-title">${p.title}</h3><p class="modal-description">${p.description}</p><div class="modal-section"><h4>Problem</h4><p>${p.problem}</p></div><div class="modal-section"><h4>Architecture</h4><p>${p.architecture}</p></div><div class="modal-section"><h4>Engineering Decisions</h4><div class="modal-flow">${p.decisions.map(x=>`<span class="modal-chip">${x}</span>`).join("")}</div></div><div class="modal-section"><h4>Solution</h4><p>${p.solution}</p></div><div class="modal-section"><h4>Technology</h4><p>${p.tech}</p></div>`;modal.classList.add("show");document.body.style.overflow="hidden"}));
+document.querySelectorAll(".project-link").forEach(b=>b.addEventListener("click",()=>{const p=projects[b.dataset.project];modalContent.innerHTML=`<h3 class="modal-title">${p.title}</h3><p class="modal-description">${p.type}</p><div class="modal-section"><h4>Overview</h4><p>${p.description}</p></div><div class="modal-section"><h4>Scope</h4><div class="modal-flow">${p.decisions.map(x=>`<span class="modal-chip">${x}</span>`).join("")}</div></div><div class="modal-section"><h4>Technology</h4><p>${p.tech}</p></div>`;modal.classList.add("show");document.body.style.overflow="hidden"}));
 function closeModal(){modal.classList.remove("show");document.body.style.overflow=""}
 document.getElementById("modalClose").addEventListener("click",closeModal);
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
