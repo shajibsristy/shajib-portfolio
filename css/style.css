@@ -118,3 +118,5 @@ body.dark .hero{background:linear-gradient(135deg,var(--bg) 0%,#122B3A 100%)}
 @media(max-width:1000px){.responsibility-grid{grid-template-columns:repeat(2,1fr)}.about-highlights{grid-template-columns:1fr}.projects-grid-six{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.responsibility-grid,.projects-grid-six{grid-template-columns:1fr}}
 
+
+.hero-specialization{color:var(--navy);font-size:1.05rem;line-height:1.6;margin:-8px 0 18px}.career-direction{grid-template-columns:repeat(3,minmax(0,1fr))}.professional-credentials{margin-top:32px;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:16px}.professional-credentials h3{margin:12px 0}.professional-credentials ul{padding-left:22px}.professional-credentials li{margin-bottom:8px}@media(max-width:768px){.career-direction{grid-template-columns:1fr}}
